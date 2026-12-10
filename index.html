@@ -14,7 +14,7 @@
   <title>Diário de Trading</title>
   
   <!-- Aplica o tema antes de desenhar a página (evita clarão) -->
-  <script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Fg9ukSSDSGseMs66M6rrJ2V4qg3Ol0ixNSAEPQNvcbqGJf6NUH5c8hGHA276r57EycAlNOsZdDwZBLllIy-qosNlRm599_WhPqvEuJRc4px5hXr5IWJJUiGGdsCIVXNlhs8G9rfg7ViiUIccqJaWs4hWQKQlMQnMyRj-8TEoQ9LqVZxkjOrg9yyU65f4xiGxgPUkO8zB9-KkiJt08nJdPfHvYCJpPFKFU3MMbxc_nXfP2JpNfO78Q9gb2ylBWqPkTfS26tinfuwf18ClPB9xdDC5i_fHCBcfWrf23kt_BBoDGkKGTLgKbyXMdBLn89pg" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBek9EZ3laV1JsTVRObU16azVOamhpTURBd05qWXlORGc1WVRSbU1UVTFaVEF3T0RBd01Ea3lZbUl6WkRCa09EZ1NDeElIRUtHN2g1ajFDUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script>
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('diario_trading_theme'); } catch (e) {}
@@ -249,6 +249,120 @@
       border-color: #334155;
       color: #9AA9BF;
     }
+    /* ===== Tela de Conquista (Mission Passed) ===== */
+    #celebration-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #celebration-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    #celebration-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.88) contrast(1.06);
+    }
+    .celebration-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.15) 28%, rgba(0, 0, 0, 0.88) 100%);
+      pointer-events: none;
+    }
+    .celebration-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      animation: missionPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes missionPop {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .mission-title {
+      font-size: clamp(2.4rem, 7vw, 4.75rem);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFF7C2 0%, #FBBF24 55%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.85));
+    }
+    .mission-amount {
+      font-size: clamp(1.75rem, 4.5vw, 3rem);
+      font-weight: 800;
+      color: #34D399;
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9), 0 0 24px rgba(52, 211, 153, 0.45);
+    }
+    .mission-aura {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F472B6;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 18px rgba(244, 114, 182, 0.6);
+      margin-top: 0.15rem;
+    }
+    .btn-celebration-back {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      padding: 0.6rem 1.35rem;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-celebration-back:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+    /* Troféu discreto no canto do card da mesa aprovada */
+    .btn-trophy-subtle {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      padding: 0.35rem;
+      border-radius: 0.5rem;
+      color: #94A3B8;
+      opacity: 0.35;
+      transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-trophy-subtle:hover {
+      opacity: 1;
+      color: #F59E0B;
+      transform: scale(1.1);
+    }
 
   </style>
   <!-- Tailwind compilado (embutido) -->
@@ -325,7 +439,12 @@
       </div>
 
       <!-- Compact Goal Progress Card (Somente Meta de Lucro) -->
-      <div id="desk-progress-card" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <div id="desk-progress-card" class="relative bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <button id="btn-replay-celebration" type="button" title="Rever conquista" aria-label="Rever conquista" class="btn-trophy-subtle hidden">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/>
+          </svg>
+        </button>
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -1024,6 +1143,18 @@
     <img id="lightbox-img" src="" alt="Preview do trade" class="max-w-full max-h-[88vh] rounded-xl shadow-2xl object-contain" />
   </div>
 
+  <!-- ==================== MODAL: CONQUISTA (MISSION PASSED) ==================== -->
+  <div id="celebration-modal" aria-hidden="true">
+    <video id="celebration-video" src="./conquista.mp4" preload="none" playsinline></video>
+    <div class="celebration-vignette"></div>
+    <div class="celebration-content">
+      <div class="mission-title">MISSION PASSED</div>
+      <div id="celebration-amount" class="mission-amount">+$3,000</div>
+      <div class="mission-aura">AURA +999</div>
+    </div>
+    <button id="btn-close-celebration" type="button" class="btn-celebration-back">Voltar ao Diário</button>
+  </div>
+
 
   <!-- ==================== JAVASCRIPT & FIREBASE MODULE ==================== -->
   <script type="module">
@@ -1213,6 +1344,36 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       confirmCallback = null;
+    }
+
+    function openCelebration(desk) {
+      const modal = document.getElementById('celebration-modal');
+      const video = document.getElementById('celebration-video');
+      const amountEl = document.getElementById('celebration-amount');
+      if (!modal || !video) return;
+
+      const targetVal = Number(desk?.target || 0);
+      amountEl.textContent = `+$${targetVal.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      video.currentTime = 0;
+      video.muted = false;
+      video.play().catch(() => {
+        // Fallback caso o navegador bloqueie áudio automático
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+
+    function closeCelebration() {
+      const modal = document.getElementById('celebration-modal');
+      const video = document.getElementById('celebration-video');
+      if (!modal || !video) return;
+      video.pause();
+      video.currentTime = 0;
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
     }
 
     function setSyncBadge(mode) {
@@ -1791,6 +1952,12 @@
       document.getElementById('progress-target-rem').textContent = deskPnl >= target
         ? 'Meta atingida!'
         : `Faltam ${formatMoney(target - deskPnl, false)}`;
+
+      const trophyBtn = document.getElementById('btn-replay-celebration');
+      if (trophyBtn) {
+        const isApproved = deskPnl >= target || Boolean(desk.goalCelebrated);
+        trophyBtn.classList.toggle('hidden', !isApproved);
+      }
     }
 
     function renderBlockFilters() {
@@ -3029,6 +3196,14 @@
         renderAll();
         closeTradeModal();
         showToast(existingId ? 'Operação atualizada!' : 'Operação registrada com sucesso!');
+
+        // Dispara a tela de conquista uma única vez ao atingir a meta da mesa
+        const updatedDesk = getActiveDesk();
+        const totalDeskPnl = getDeskTrades(updatedDesk.id).reduce((acc, t) => acc + Number(t.pnl || 0), 0);
+        if (!updatedDesk.goalCelebrated && totalDeskPnl >= Number(updatedDesk.target || 0)) {
+          commitChange(() => upsert(state.desks, { ...updatedDesk, goalCelebrated: true }));
+          openCelebration(updatedDesk);
+        }
       });
 
       // Settings modal controls
@@ -3052,6 +3227,7 @@
           startDate: document.getElementById('desk-start').value || getTodayISO(),
           blockSize: Math.max(5, Number(document.getElementById('desk-block-size').value) || 20),
           blocksCount: prev ? (prev.blocksCount || 1) : 1,
+          goalCelebrated: prev ? Boolean(prev.goalCelebrated) : false,
           order: prev ? (prev.order || 99) : state.desks.length + 1
         };
         if (!commitChange(() => upsert(state.desks, deskObj))) return;
@@ -3075,7 +3251,7 @@
           () => {
             const saved = commitChange(() => {
               state.trades = state.trades.filter(t => t.deskId !== desk.id);
-              upsert(state.desks, { ...desk, blocksCount: 1 });
+              upsert(state.desks, { ...desk, blocksCount: 1, goalCelebrated: false });
             });
             if (!saved) return;
             state.viewedBlock = 1;
@@ -3141,6 +3317,16 @@
         if (e.target.id === 'lightbox-modal') {
           e.currentTarget.classList.add('hidden');
           e.currentTarget.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('btn-replay-celebration')?.addEventListener('click', () => {
+        openCelebration(getActiveDesk());
+      });
+      document.getElementById('btn-close-celebration')?.addEventListener('click', closeCelebration);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.getElementById('celebration-modal')?.classList.contains('active')) {
+          closeCelebration();
         }
       });
 
