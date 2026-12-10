@@ -14,7 +14,7 @@
   <title>Diário de Trading</title>
   
   <!-- Aplica o tema antes de desenhar a página (evita clarão) -->
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Fg9ukSSDSGseMs66M6rrJ2V4qg3Ol0ixNSAEPQNvcbqGJf6NUH5c8hGHA276r57EycAlNOsZdDwZBLllIy-qosNlRm599_WhPqvEuJRc4px5hXr5IWJJUiGGdsCIVXNlhs8G9rfg7ViiUIccqJaWs4hWQKQlMQnMyRj-8TEoQ9LqVZxkjOrg9yyU65f4xiGxgPUkO8zB9-KkiJt08nJdPfHvYCJpPFKFU3MMbxc_nXfP2JpNfO78Q9gb2ylBWqPkTfS26tinfuwf18ClPB9xdDC5i_fHCBcfWrf23kt_BBoDGkKGTLgKbyXMdBLn89pg" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBek9EZ3laV1JsTVRObU16azVOamhpTURBd05qWXlORGc1WVRSbU1UVTFaVEF3T0RBd01Ea3lZbUl6WkRCa09EZ1NDeElIRUtHN2g1ajFDUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><script>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=LcO6rk2LFfygJEkuNRDDmgi9il8LZlS0199TvjYKLZI2x47NXi01Kp2imfIG4t8mK7WctvWfVJDb_hEhCJcrUjlO7NXz2Z-6Wxe0uu8VdR6pQXQPsESX-DsRFL_Ek_uFY2WpXsIuLQtEYVEXbajebw0wlBubuGD0OUWyk-zt5JLLLJP1zjUE0XjaJAjcZyxTvzeDVSS-hoOS2CU6jhKgY0ppAXlfa954gHkDzW4YuY7S0x2RK_ZGImVwU2x2ysUZv0tVNiYaXq7lp7kt-fEjO_7X0x2AWXDeEMFIdm54uFYkmwOx6O354QnP123zj4gj" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNE1EVTRaVE16TURNek16Z3dNV016TURBd05qWXlORGhqWmpReVptSmhNREF6TXpJM09UY3lObUV5TkdFNU16RVNDeElIRUtHN2g1ajFDUmdCJmZpbGVuYW1lPWluZGV4LXYzLmh0bWwmb3BpPTEwMzEzNTA1MA"/><script>
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('diario_trading_theme'); } catch (e) {}
@@ -307,6 +307,15 @@
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.85));
     }
+    .mission-subtitle {
+      font-size: clamp(0.95rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+      margin-top: 0.25rem;
+    }
     .mission-amount {
       font-size: clamp(1.75rem, 4.5vw, 3rem);
       font-weight: 800;
@@ -348,20 +357,23 @@
     }
     /* Troféu discreto no canto do card da mesa aprovada */
     .btn-trophy-subtle {
-      position: absolute;
-      top: 0.65rem;
-      right: 0.65rem;
-      padding: 0.35rem;
-      border-radius: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.2rem;
+      border-radius: 0.45rem;
       color: #94A3B8;
-      opacity: 0.35;
+      opacity: 0.6;
       transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
       cursor: pointer;
+    }
+    .btn-trophy-subtle.hidden {
+      display: none;
     }
     .btn-trophy-subtle:hover {
       opacity: 1;
       color: #F59E0B;
-      transform: scale(1.1);
+      transform: scale(1.12);
     }
 
   </style>
@@ -440,11 +452,6 @@
 
       <!-- Compact Goal Progress Card (Somente Meta de Lucro) -->
       <div id="desk-progress-card" class="relative bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-        <button id="btn-replay-celebration" type="button" title="Rever conquista" aria-label="Rever conquista" class="btn-trophy-subtle hidden">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/>
-          </svg>
-        </button>
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -467,7 +474,14 @@
           <div class="w-full lg:w-[56%]" style="max-width: 520px;">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="font-medium text-slate-600">Meta de Lucro</span>
-              <span id="progress-target-label" class="font-semibold text-slate-800 monetary-val">$ 0.00 / $ 3,000.00</span>
+              <div class="flex items-center gap-1.5">
+                <span id="progress-target-label" class="font-semibold text-slate-800 monetary-val">$ 0.00 / $ 3,000.00</span>
+                <button id="btn-replay-celebration" type="button" title="Rever conquista" aria-label="Rever conquista" class="btn-trophy-subtle hidden">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/>
+                  </svg>
+                </button>
+              </div>
             </div>
             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
               <div id="progress-target-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -1149,6 +1163,7 @@
     <div class="celebration-vignette"></div>
     <div class="celebration-content">
       <div class="mission-title">MISSION PASSED</div>
+      <div class="mission-subtitle">META ATINGIDA</div>
       <div id="celebration-amount" class="mission-amount">+$3,000</div>
       <div class="mission-aura">AURA +999</div>
     </div>
